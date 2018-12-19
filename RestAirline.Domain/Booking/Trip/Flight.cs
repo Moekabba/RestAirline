@@ -1,22 +1,23 @@
 ﻿using System;
+using EventFlow.ValueObjects;
 
 namespace RestAirline.Domain.Booking.Trip
 {
-    public class Flight
+    public class Flight : ValueObject
     {
-        public string Number { get; set; }
-        
-        public DateTime DepartureDate { get; set; }
+        public string Number { get; }
 
-        public string DepartureStation { get; set; }
+        public DateTime DepartureDate { get; }
 
-        public DateTime ArriveDate { get; set; }
+        public string DepartureStation { get; }
 
-        public string ArriveStation { get; set; }
+        public DateTime ArriveDate { get; }
 
-        public decimal Price { get; set; }
+        public string ArriveStation { get; }
 
-        public Aircraft Aircraft { get; set; }
+        public decimal Price { get; }
+
+        public Aircraft Aircraft { get; }
     }
 
     public enum Aircraft
