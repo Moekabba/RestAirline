@@ -16,6 +16,8 @@ namespace RestAirline.ReadModel.Booking
         public int Age { get; set; }
 
         public string Email { get; set; }
+        
+        public int BookingReadModelId { get; set; }
     }
 
     public static class PassengerMapper
