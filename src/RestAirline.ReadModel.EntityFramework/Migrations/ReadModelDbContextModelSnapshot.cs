@@ -15,7 +15,7 @@ namespace RestAirline.ReadModel.EntityFramework.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.2.4-servicing-10062")
+                .HasAnnotation("ProductVersion", "2.2.6-servicing-10079")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -137,22 +137,22 @@ namespace RestAirline.ReadModel.EntityFramework.Migrations
             modelBuilder.Entity("RestAirline.ReadModel.EntityFramework.Booking.Journey", b =>
                 {
                     b.HasOne("RestAirline.ReadModel.EntityFramework.BookingReadModel", "BookingReadModel")
-                        .WithMany()
+                        .WithMany("Journeys")
                         .HasForeignKey("BookingReadModelId");
 
                     b.HasOne("RestAirline.ReadModel.EntityFramework.BookingReadModel")
-                        .WithMany("Journeys")
+                        .WithMany()
                         .HasForeignKey("BookingReadModelId1");
                 });
 
             modelBuilder.Entity("RestAirline.ReadModel.EntityFramework.Booking.Passenger", b =>
                 {
                     b.HasOne("RestAirline.ReadModel.EntityFramework.BookingReadModel", "BookingReadModel")
-                        .WithMany()
+                        .WithMany("Passengers")
                         .HasForeignKey("BookingReadModelId");
 
                     b.HasOne("RestAirline.ReadModel.EntityFramework.BookingReadModel")
-                        .WithMany("Passengers")
+                        .WithMany()
                         .HasForeignKey("BookingReadModelId1");
                 });
 #pragma warning restore 612, 618
