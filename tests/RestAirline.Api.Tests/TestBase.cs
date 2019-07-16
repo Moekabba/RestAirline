@@ -15,7 +15,7 @@ namespace RestAirline.Api.Tests
     public class TestBase : IDisposable
     {
         private readonly TestServer _server;
-        private readonly HttpClient _client;
+        private readonly HttpClient _httpClient;
 
         protected TestBase()
         {
@@ -29,26 +29,24 @@ namespace RestAirline.Api.Tests
             });
 
             var hostBuilder = new WebHostBuilder()
-//                .UseContentRoot(WebProjectPath)
                 .UseEnvironment("UnitTest")
                 .UseStartup<Startup>();
 
             _server = new TestServer(hostBuilder);
-            _client = _server.CreateClient();
+            _httpClient = _server.CreateClient();
         }
 
         protected IServiceProvider ServiceProvider => ApplicationBootstrap.ServiceProvider;
 
-
         public void Dispose()
         {
             _server.Dispose();
-            _client.Dispose();
+            _httpClient.Dispose();
         }
 
         protected async Task<TResponse> Get<TResponse>(string url)
         {
-            var responseMessage = await _client.GetAsync(url);
+            var responseMessage = await _httpClient.GetAsync(url);
 
             return await Deserialize<TResponse>(responseMessage);
         }
@@ -64,7 +62,7 @@ namespace RestAirline.Api.Tests
         {
             var postData = new StringContent(request.Serialize(), Encoding.UTF8, "application/json");
 
-            var responseMessage = await _client.PostAsync(url, postData);
+            var responseMessage = await _httpClient.PostAsync(url, postData);
 
             return await Deserialize<TResponse>(responseMessage);
         }
@@ -73,7 +71,7 @@ namespace RestAirline.Api.Tests
         {
             var postData = new StringContent(request.Serialize(), Encoding.UTF8, "application/json");
 
-            var responseMessage = await _client.PutAsync(url, postData);
+            var responseMessage = await _httpClient.PutAsync(url, postData);
 
             return await Deserialize<TResponse>(responseMessage);
         }
@@ -94,5 +92,6 @@ namespace RestAirline.Api.Tests
 
             throw new ApiTestingExecutionException(content);
         }
+       
     }
 }
