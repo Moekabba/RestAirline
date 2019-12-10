@@ -1,7 +1,7 @@
 using System;
 using RestAirline.Booking.Domain.Booking.Trip;
 
-namespace RestAirline.Shared.ModelBuilders
+namespace RestAirline.Booking.Domain.ModelBuilders
 {
     public class FlightBuilder
     {
