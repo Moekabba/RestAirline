@@ -10,7 +10,7 @@ using EventFlow.EntityFramework;
 using Microsoft.Extensions.DependencyInjection;
 using RestAirline.FlightAvailability.Domain;
 using RestAirline.FlightAvailability.Domain.EventSourcing;
-using RestAirline.TestsHelper;
+using RestAirline.Shared;
 
 namespace RestAirline.Booking.Domain.Tests
 {
@@ -23,7 +23,7 @@ namespace RestAirline.Booking.Domain.Tests
         public TestBase()
         {
             var services = new ServiceCollection();
-            ConfigurationRootCreator.Create(services);
+            ConfigurationRootCreatorForTesting.Create(services);
             
             FlightAvailabilityId = FlightAvailabilityId.New;
             Resolver = EventFlowOptions.New
