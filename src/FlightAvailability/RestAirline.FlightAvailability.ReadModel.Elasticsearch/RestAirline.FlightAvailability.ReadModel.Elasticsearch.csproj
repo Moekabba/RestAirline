@@ -9,4 +9,8 @@
       <PackageReference Include="EventFlow.Elasticsearch" Version="0.74.3948" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\RestAirline.FlightAvailability.Domain\RestAirline.FlightAvailability.Domain.csproj" />
+    </ItemGroup>
+
 </Project>
