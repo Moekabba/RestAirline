@@ -15,8 +15,8 @@ namespace RestAirline.ReadModel.MongoDb
 
             eventFlowOptions
                 .AddDefaults(typeof(MongoDbReadModelModule).Assembly)
-                .ConfigureMongoDb(client, "restairline")
-                .UseMongoDbReadModel<MongoDbBookingReadModel>();
+                .ConfigureMongoDb(client, "restairline-booking-read")
+                .UseMongoDbReadModel<BookingReadModel>();
         }
     }
 }
