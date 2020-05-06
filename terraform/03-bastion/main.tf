@@ -1,5 +1,5 @@
 provider "aws" {
-    region = "ap-east-1"
+    region = var.region 
 }
 
 terraform {
@@ -15,30 +15,30 @@ module "security_group" {
 
   name        = "restairline-bastion-sg"
   description = "Security group for bastion"
-  vpc_id      = "vpc-0a7a8ac8fa92833ff"
+  vpc_id      =  var.vpc_id
 
   ingress_with_cidr_blocks = [
       {
-        from_port   = 0
-        to_port     = 65535
+        from_port   = 22 
+        to_port     = 22  
         protocol    = "tcp"
-        description = "all tcp"
+        description = "ssh"
         cidr_blocks = "0.0.0.0/0"
       }
     ]
 
-  egress_with_cidr_blocks = [
-    {
-      from_port   = 0
-      to_port     = 65535
-      protocol    = "tcp"
-      description = "all tcp"
-      cidr_blocks = "0.0.0.0/0"
-    }
-  ]
+  # egress_with_cidr_blocks = [
+  #   {
+  #     from_port   = 0
+  #     to_port     = 65535
+  #     protocol    = "tcp"
+  #     description = "all tcp"
+  #     cidr_blocks = "0.0.0.0/0"
+  #   }
+  # ]
 
   tags = {
-    env = "dev"
+    env = var.env
   }
 }
 
@@ -47,15 +47,15 @@ module "ec2" {
 
   instance_count = 1
 
-  name          = "reastairline-bastion"
-  ami           = "ami-dd7731ac"
-  instance_type = "t3.micro"
-  subnet_id     = "subnet-039a22209dda403fa"
+  name          = "reastairline-${var.name}"
+  ami           = var.ami
+  instance_type = var.instance_type
+  subnet_id     = var.subnet_id
   vpc_security_group_ids      = [module.security_group.this_security_group_id]
   associate_public_ip_address = true
-  key_name = "restairline"
+  key_name = var.key_name
 
   tags = {
-    env      = "dev"
+    env      =  var.env
   }
 }
