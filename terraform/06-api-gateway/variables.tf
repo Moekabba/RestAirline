@@ -17,3 +17,8 @@ variable "vpc_id" {
 variable "alb_name" {
   type = string
 }
+
+variable "booking_home_uri" {
+ type = string 
+}
+
